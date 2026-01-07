@@ -1,0 +1,38 @@
+pipeline {
+    agent {
+        label "ubuntu_server"
+    }
+
+    stages {
+        stage('Guardar fecha en archivo') {
+            steps {
+                sh '''
+                    cd /home/jenkins
+                    date > date.txt
+                    echo "Archivo date.txt creado exitosamente"
+                '''
+            }
+        }
+
+        stage('Mostrar fecha en consola') {
+            steps {
+                sh 'date'
+            }
+        }
+
+        stage('Verificar archivo creado') {
+            steps {
+                sh 'cat /home/jenkins/date.txt'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Pipeline ejecutado correctamente'
+        }
+        failure {
+            echo 'El pipeline falló'
+        }
+    }
+}

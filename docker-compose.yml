@@ -34,8 +34,33 @@ services:
     networks:
       - mysql_network
 
+  jenkins:
+    image: jenkins/jenkins:lts
+    container_name: jenkins_server
+    restart: always
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+    networks:
+      - mysql_network
+
+  ubuntu:
+    build:
+      context: ./ubuntu
+      dockerfile: Dockerfile
+    container_name: ubuntu_server
+    restart: always
+    ports:
+      - "2222:22"
+    networks:
+      - mysql_network
+
 volumes:
   mysql_data:
+    driver: local
+  jenkins_home:
     driver: local
 
 networks:
