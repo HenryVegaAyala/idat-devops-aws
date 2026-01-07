@@ -1,0 +1,17 @@
+---
+privileges:
+  full:
+    - 'app_core.*:ALL'
+    - 'app_lives.*:ALL'
+    - 'app_logs.*:ALL'
+    - '*.*:PROCESS,SHOW DATABASES'
+
+  dev-master:
+    - 'app_core.*:INSERT,SELECT,UPDATE,DELETE'
+    - 'app_lives.*:INSERT,SELECT,UPDATE,DELETE'
+    - 'app_logs.*:INSERT,SELECT,UPDATE,DELETE'
+
+  read-only:
+    - 'app_core.*:SELECT'
+    - 'app_lives.*:SELECT'
+    - 'app_logs.*:SELECT'

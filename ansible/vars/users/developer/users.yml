@@ -1,0 +1,21 @@
+---
+users:
+  - useranme: hvega # Henry Vega
+    password: "123456"
+    privileges: full
+    active: true
+
+  - username: iayala # Iosef Ayala
+    password: "password123"
+    privileges: dev-master
+    active: true
+
+  - username: ddesposorio # Diego Desposorio
+    password: "123456"
+    privileges: read-only
+    active: true
+
+  - username: ndelacruz # Nayeli De La Cruz
+    password: "123456"
+    privileges: read-only
+    active: true

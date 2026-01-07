@@ -1,0 +1,25 @@
+---
+- name: Administración de usuarios Mysql
+  hosts: localhost
+  connection: local
+  gather_facts: no
+  vars_files:
+    - vars/credentials/vault.yml
+    - vars/credentials/main.yml
+    - vars/users/developer/users.yml
+    - vars/privilegies/privileges.yml
+
+  tasks:
+    - name: Administrar usuarios Mysql
+      mysql_user:
+        name: "{{ item.username }}"
+        password: "{{ item.password }}"
+        login_host: "{{ host_mysql }}"
+        login_user: "{{ user_mysql }}"
+        login_password: "{{ password_mysql }}"
+        state: "{{ 'present' if item.active else 'absent' }}"
+        host: "%"
+        update_password: on_create
+        append_privs: yes
+        priv: "{{ privileges[item.privileges] | join('/') }}"
+      loop: "{{ users }}"
