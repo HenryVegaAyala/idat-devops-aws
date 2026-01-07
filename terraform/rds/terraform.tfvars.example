@@ -1,0 +1,22 @@
+# Ejemplo de variables de Terraform
+# Copiar este archivo a terraform.tfvars y modificar los valores
+
+aws_region   = "us-east-1"
+project_name = "idat-mysql"
+environment  = "development"
+
+# VPC Configuration
+vpc_cidr             = "10.0.0.0/16"
+public_subnet_1_cidr = "10.0.1.0/24"
+public_subnet_2_cidr = "10.0.2.0/24"
+
+# Database Configuration
+db_name     = "mydb"
+db_username = "admin"
+db_password = "YourSecurePassword123!"  # Cambiar por una contraseña segura
+mysql_version = "8.0"
+
+# Security Configuration
+# Cambiar a tu IP para mayor seguridad: ["TU_IP/32"]
+allowed_cidr_blocks = ["0.0.0.0/0"]
+
